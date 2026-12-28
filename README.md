@@ -1,15 +1,14 @@
-# TeraShield
+# TeraShield · Interactive map demo
 
-**Smart India Hackathon 2026 · Problem Statement 26191** — *Intelligent identification of hazard-based red zones,
-carrying-capacity assessment and immediate relocation needs for vulnerable habitations* (Ministry of Home Affairs · NDRF).
+[Open the map](https://tera-shield-demo.vercel.app/) · [Workflow diagram](docs/diagrams/terashield-workflow.png) · [Data pipeline](data-pipeline/) · [Integrated application](https://github.com/Parthbadgujar1/TeraShield)
 
-TeraShield is a GIS decision-support portal for State Disaster Management Authorities. It screens **594 districts across
-37 states/UTs** for flood, landslide, cloudburst, cyclone and coastal-erosion hazard, then goes **below district level** — habitation-level
-red-zone polygons for a pilot district — and plans the *permanent* resettlement that PS 26191 is actually about.
+**Smart India Hackathon 2026 · Problem statement 26191**
 
-The frontend is a **fully static site**. It needs no server or database, so it deploys to Vercel as-is.
+Start with district-level screening, then open the Wayanad pilot to see how individual settlements differ within one district. Compare candidate locations by capacity and land constraints. The prototype illustrates a planning method and has no authority to designate safe sites or direct emergency response.
 
-## The idea in one paragraph
+The browser reads [precomputed data](frontend/public/data/). A local demonstration needs only Node.js and npm. Run `npm ci` and `npm run dev` from [frontend](frontend/), then open [localhost:5173](http://localhost:5173). Run `npm test` for the frontend checks.
+
+## From districts to settlements
 
 A district is not a red zone. The problem statement defines red zones as *areas unsuitable for permanent habitation*, which is a judgement made per
 habitation. TeraShield therefore keeps the national map as a **screening layer** (hazard tiers), drills into a **pilot district** for red-zone polygons,
@@ -84,7 +83,7 @@ ORANGE — slope 20–30° | ≤ 6 m above a stream within 200 m | slope ≥ 12�
 - Not built (needs data we cannot reach from a static site): shoreline/river-bank **arrival clock** (Earth Engine time series), Open-Buildings re-entry monitoring, upstream **glacial-lake cascade graph**, host-community stress (CGWB/UDISE+/IPHS), CMIP6 design-life check, IMD district warnings (no CORS), Bhuvan WMS, BIS seismic zones.
 - The demo login is checked in the browser; production would use the SDMA's single sign-on. The Zone Register lives in the browser (proves internal consistency only).
 
-## Run it
+## Detailed setup
 
 ```bash
 cd frontend
